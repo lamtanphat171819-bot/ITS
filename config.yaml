@@ -1,0 +1,32 @@
+# Cấu hình phát hiện, đếm và đo tốc độ.
+model_name: yolov8n.pt
+confidence: 0.25
+iou: 0.45
+imgsz: 640
+frame_stride: 1
+resize_width: null
+display_max_width: 1280
+display_max_height: 680
+
+# ID lớp COCO: motorcycle=3, car=2, bus=5, truck=7.
+classes: [3, 2, 5, 7]
+
+# Khai báo mỗi vạch bằng tên và hai điểm ảnh: {name, start: [x, y], end: [x, y]}.
+lines:
+  17604987-hd_1920_1080_30fps.mp4:
+  - name: line_1
+    start:
+    - 430
+    - 900
+    end:
+    - 1150
+    - 900
+# Thời lượng mỗi bin biểu đồ lưu lượng, tính bằng giây.
+flow_bin_seconds: 10
+
+# Làm mượt tốc độ và số khung hình tối thiểu của mỗi track.
+speed_smoothing_frames: 5
+min_track_frames: 10
+
+# Khóa theo đúng tên tệp video; hiệu chuẩn sẽ được thêm bởi calibrate.py.
+calibrations: {}
